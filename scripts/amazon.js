@@ -78,6 +78,5 @@ product.forEach(product => {
             </button>
             </div>`
 });
-  console.log(productsHtml);
   document.querySelector(".js-products-grid").innerHTML = productsHtml;
   
