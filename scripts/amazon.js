@@ -48,7 +48,9 @@
 //     },
 //     priceCents:3499,
 // }];
+import {cart as myCart} from "../data/cart.js";
 
+const cart = [];
 let productsHtml = '';
 
 products.forEach(product => {
