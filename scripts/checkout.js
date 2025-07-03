@@ -1,4 +1,4 @@
-import {cart ,removeFromCart ,updateDeliveryOption} from "../data/cart.js";
+import {cart ,removeFromCart , updateDeliveryOption} from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import {hello} from "https://unpkg.com/supersimpledev@1.0.1/hello.esm.js";
@@ -10,6 +10,8 @@ let cartSummaryHTMl = '';
 const today = dayjs();
 const deliveryDate = today.add(7 ,"days")
 console.log(deliveryDate.format("dddd , MMMM"));
+
+function renderOrderSummary(){
 
 
 cart.forEach((cartItem) => {
@@ -35,12 +37,14 @@ cart.forEach((cartItem) => {
     }
 
    });
-   const today = dayjs();
+ const today = dayjs();
     const deliveryDate = today.add(
-        deliveryOptions.deliveryDays,
-        "days"
+        deliveryOption.deliveryDays,
+        'days'
     );
-    const dateString = deliveryDate.format("dddd  , MMMM D");
+    const dateString = deliveryDate.format('dddd  , MMMM D'
+    );
+    console.log('dateString: ', dateString);
    
 
  cartSummaryHTMl += `
@@ -86,7 +90,7 @@ cart.forEach((cartItem) => {
 })
 
 function deliveryOptionsHTML(matchingProduct , cartItem){
-    let html;
+    let html = '';
  deliveryOptions.forEach((deliveryOption) =>{
     const today = dayjs();
     const deliveryDate = today.add(
@@ -94,6 +98,7 @@ function deliveryOptionsHTML(matchingProduct , cartItem){
         "days"
     );
     const dateString = deliveryDate.format("dddd  , MMMM D");
+    console.log('dateString: ', dateString);
 
     const priceString = deliveryOption.priceCents === 0
     ? "FREE"
@@ -102,7 +107,9 @@ function deliveryOptionsHTML(matchingProduct , cartItem){
     const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
    html += `
-    <div class="delivery-option js-delivery-option" data-product-id = "${matchingProduct.id}" data-delivery-option-id = "${deliveryOption.id}">
+    <div class="delivery-option js-delivery-option"
+    data-product-id="${matchingProduct.id}"
+    data-delivery-option-id="${deliveryOption.id}">
             <input type="radio"
             ${isChecked ? 'checked' : ""}
             class="delivery-option-input"
@@ -140,12 +147,15 @@ document.querySelector(".js-order-summary")
     container.remove();
       
     });
-});
+    });
 
-document.querySelectorAll(".js-delivery-option")
- .forEach((element) =>{
-   element.addEventListener("click" , () =>{
-    const {productId,deliveryOptionId} = element.dataset
-    updateDeliveryOption(productId, deliveryOptionId);
-   });
- })
+    document.querySelectorAll(".js-delivery-option")
+     .forEach((element)=>  {
+        elemenet.addEventListener("click" , () => {
+            const { productId ,deliveryOptionId} = element.dataset;
+            updateDeliveryOption(productId , deliveryOptionId);
+            renderOrderSummary();   
+        })
+     })
+    }
+    renderOrderSummary();
