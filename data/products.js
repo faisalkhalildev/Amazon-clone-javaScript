@@ -40,22 +40,54 @@ class Product {
   }
 }
 
-class Clothing extends Product{
+class Clothing extends Product {
   sizeChartLink;
-  constructor(productDetails){
-    super(productDetails)
+
+  constructor(productDetails) {
+    super(productDetails);
     this.sizeChartLink = productDetails.sizeChartLink;
   }
-  extraInfoHTML(){
-    // super.extraInfoHTML()
+
+  extraInfoHTML() {
+    // super.extraInfoHTML();
     return `
-      <a href="${this.sizeChartLink}" target="_blank">Size Chart</a>
+      <a href="${this.sizeChartLink}" target="_blank">
+        Size chart
+      </a>
     `;
   }
+}
 
-} 
-  
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+*/
 
+/*
+console.log(this);
+
+const object2 = {
+  a: 2,
+  b: this.a
+};
+*/
+
+/*
+function logThis() {
+  console.log(this);
+}
+logThis();
+logThis.call('hello');
+
+this
+const object3 = {
+  method: () => {
+    console.log(this);
+  }
+};
+object3.method();
+*/
 
 export const products = [
   {
@@ -717,7 +749,7 @@ export const products = [
     ]
   }
 ].map((productDetails) => {
-  if(productDetails.type === "clothing"){
+  if (productDetails.type === 'clothing') {
     return new Clothing(productDetails);
   }
   return new Product(productDetails);
