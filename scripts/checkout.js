@@ -58,7 +58,7 @@ import { loadCart } from '../data/cart-class.js';
 
 //second feature --> we can run multiple promises at the same time----------
 
-Promise.all([
+/*Promise.all([
     loadProductsFetch(),
     new Promise((resolve) =>{
         loadCart(() =>{
@@ -69,4 +69,21 @@ Promise.all([
     console.log(values);
     renderOrderSummary();
     renderPaymentSummary();
-})
+})*/
+
+
+
+//async and await use instead of promises and callback
+
+async function loadpage(){
+await loadProductsFetch();
+
+ const value = await new Promise((resolve) =>{
+        loadCart(() =>{
+            resolve("value3")
+        })
+    });
+    renderOrderSummary();
+    renderPaymentSummary();
+}
+loadpage()
