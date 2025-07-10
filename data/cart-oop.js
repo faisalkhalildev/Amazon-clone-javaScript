@@ -76,19 +76,19 @@ updateDeliveryOption(productId, deliveryOptionId) {
 return cart; 
 }
 
-const cart = Cart("cart--oop");
-const businessCart = Cart("buniness-oop");
+// const cart = Cart("cart--oop");
+// const businessCart = Cart("buniness-oop");
 
-cart.loadFromStorage();
-cart.addToCart("bc2847e9-5323-403f-b7cf-57fde044a955")
+// cart.loadFromStorage();
+// cart.addToCart("bc2847e9-5323-403f-b7cf-57fde044a955")
 
 
 
-businessCart.loadFromStorage();
+// businessCart.loadFromStorage();
 
-console.log(cart);
+// console.log(cart);
 
-console.log(businessCart);
+// console.log(businessCart);
 
 
 

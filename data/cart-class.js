@@ -67,6 +67,7 @@ removeFromCart(productId) {
   saveToStorage();
 }
 
+ 
 updateDeliveryOption(productId, deliveryOptionId) {
   let matchingItem;
 
@@ -86,14 +87,33 @@ updateDeliveryOption(productId, deliveryOptionId) {
 
 
 
-const cart =new Cart();
-const businessCart =new Cart();
+// const cart =new Cart();
+// const businessCart =new Cart();
     
 
-console.log(cart);
+// console.log(cart);
 
-console.log(businessCart);
-console.log(businessCart instanceof Cart);
+// console.log(businessCart);
+// console.log(businessCart instanceof Cart);
+
+
+
+
+export function loadCart(fun){
+
+    const xhr = new XMLHttpRequest;
+
+  xhr.addEventListener("load" , () => {
+    console.log(xhr.response);
+    
+ fun()
+ 
+  })
+
+
+  xhr.open("GET" , "https://supersimplebackend.dev/cart");
+  xhr.send();
+};
 
 
 
