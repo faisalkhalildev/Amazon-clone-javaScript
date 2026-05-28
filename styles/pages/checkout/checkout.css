@@ -115,6 +115,43 @@
   margin-bottom: 5px;
 }
 
+.product-quantity {
+  display: grid;
+  row-gap: 8px;
+  align-items: center;
+}
+
+.quantity-input {
+  width: 80px;
+  padding: 8px;
+  border: 1px solid rgb(206, 206, 206);
+  border-radius: 4px;
+}
+
+.quantity-error {
+  color: rgb(177, 39, 4);
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.invalid-input {
+  border-color: rgb(177, 39, 4);
+  background-color: rgb(255, 241, 241);
+}
+
+.button-secondary {
+  padding: 8px 12px;
+  border: 1px solid rgb(0, 102, 204);
+  background: white;
+  color: rgb(0, 102, 204);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button-secondary:hover {
+  background: rgb(235, 245, 255);
+}
+
 .product-quantity .link-primary {
   margin-left: 3px;
 }
