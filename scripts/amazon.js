@@ -78,7 +78,17 @@ document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
     button.addEventListener('click', () => {
       const productId = button.dataset.productId;
-      addToCart(productId);
+      const productContainer = button.closest('.product-container');
+      const quantitySelect = productContainer.querySelector('select');
+      const quantity = quantitySelect ? quantitySelect.value : '1';
+
+      const success = addToCart(productId, quantity);
+
+      if (!success) {
+        alert('Please choose a valid quantity between 1 and 99.');
+        return;
+      }
+
       updateCartQuantity();
     });
   });

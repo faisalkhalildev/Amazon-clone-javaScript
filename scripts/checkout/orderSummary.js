@@ -1,10 +1,15 @@
-import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
+import {cart, removeFromCart, updateDeliveryOption, updateCartItemQuantity} from '../../data/cart.js';
 import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
 import {renderPaymentSummary} from './paymentSummary.js';
+
+function isValidQuantity(value) {
+  const quantityNumber = Number(value);
+  return Number.isInteger(quantityNumber) && quantityNumber >= 1 && quantityNumber <= 99;
+}
 
 export function renderOrderSummary() {
   let cartSummaryHTML = '';
@@ -48,12 +53,23 @@ export function renderOrderSummary() {
             </div>
             <div class="product-quantity
               js-product-quantity-${matchingProduct.id}">
-              <span>
-                Quantity: <span class="quantity-label">${cartItem.quantity}</span>
-              </span>
-              <span class="update-quantity-link link-primary">
+              <label for="quantity-input-${matchingProduct.id}">
+                Quantity:
+              </label>
+              <input
+                id="quantity-input-${matchingProduct.id}"
+                class="quantity-input js-quantity-input"
+                type="number"
+                min="1"
+                max="99"
+                value="${cartItem.quantity}"
+                data-product-id="${matchingProduct.id}">
+              <button
+                class="update-quantity-button button-secondary"
+                data-product-id="${matchingProduct.id}">
                 Update
-              </span>
+              </button>
+              <div class="quantity-error js-quantity-error-${matchingProduct.id}"></div>
               <span class="delete-quantity-link link-primary js-delete-link
                 js-delete-link-${matchingProduct.id}"
                 data-product-id="${matchingProduct.id}">
@@ -140,6 +156,57 @@ export function renderOrderSummary() {
         updateDeliveryOption(productId, deliveryOptionId);
         renderOrderSummary();
         renderPaymentSummary();
+      });
+    });
+
+  document.querySelectorAll('.js-update-quantity-button')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const productId = button.dataset.productId;
+        const quantityInput = document.querySelector(
+          `.js-quantity-input[data-product-id="${productId}"]`
+        );
+        const errorMessage = document.querySelector(
+          `.js-quantity-error-${productId}`
+        );
+        const quantityValue = quantityInput.value.trim();
+
+        if (!isValidQuantity(quantityValue)) {
+          errorMessage.textContent =
+            'Please enter a whole number between 1 and 99.';
+          quantityInput.classList.add('invalid-input');
+          return;
+        }
+
+        errorMessage.textContent = '';
+        quantityInput.classList.remove('invalid-input');
+
+        const success = updateCartItemQuantity(productId, quantityValue);
+
+        if (!success) {
+          errorMessage.textContent =
+            'Unable to update this item. Please choose a valid quantity.';
+          return;
+        }
+
+        renderOrderSummary();
+        renderPaymentSummary();
+      });
+    });
+
+  document.querySelectorAll('.js-quantity-input')
+    .forEach((input) => {
+      input.addEventListener('input', () => {
+        const productId = input.dataset.productId;
+        const errorMessage = document.querySelector(
+          `.js-quantity-error-${productId}`
+        );
+
+        if (errorMessage) {
+          errorMessage.textContent = '';
+        }
+
+        input.classList.remove('invalid-input');
       });
     });
 }
